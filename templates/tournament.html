@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ tournament.name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <a href="/">← Tornei</a>
+    <h1>{{ tournament.name }}</h1>
+    <p>Inizio: {{ tournament.start_date or '—' }}</p>
+
+    <h2>Squadre</h2>
+    <form action="/tournament/{{ tournament.id }}/team/create" method="post">
+      <input name="name" placeholder="Nome squadra" required>
+      <button type="submit">Aggiungi</button>
+    </form>
+    <ul>
+      {% for team in teams %}
+        <li data-id="{{ team.id }}">{{ team.name }}</li>
+      {% else %}
+        <li>Nessuna squadra</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Partite</h2>
+    <form action="/tournament/{{ tournament.id }}/match/create" method="post">
+      <select name="home">
+        {% for team in teams %}
+          <option value="{{ team.id }}">{{ team.name }}</option>
+        {% endfor %}
+      </select>
+      <select name="away">
+        {% for team in teams %}
+          <option value="{{ team.id }}">{{ team.name }}</option>
+        {% endfor %}
+      </select>
+      <input name="date" placeholder="Data">
+      <button type="submit">Aggiungi partita</button>
+    </form>
+
+    <ul>
+      {% for m in matches %}
+        <li>
+          {{ m.date or '' }} — {{ m.home_team.name }} {{ m.home_score }} : {{ m.away_score }} {{ m.away_team.name }}
+          <form action="/match/{{ m.id }}/score" method="post" style="display:inline">
+            <input name="home_score" size="1" placeholder="H">
+            <input name="away_score" size="1" placeholder="A">
+            <button type="submit">Aggiorna</button>
+          </form>
+        </li>
+      {% else %}
+        <li>Nessuna partita</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
