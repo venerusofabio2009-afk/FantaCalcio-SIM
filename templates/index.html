@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>FantaCalcio - Tornei</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <h1>Tornei</h1>
+    <form action="/tournament/create" method="post">
+      <input name="name" placeholder="Nome torneo" required>
+      <input name="start_date" placeholder="Data inizio (YYYY-MM-DD)">
+      <button type="submit">Crea torneo</button>
+    </form>
+
+    <ul>
+      {% for t in tournaments %}
+        <li><a href="/tournament/{{ t.id }}">{{ t.name }}</a> — {{ t.start_date or '' }}</li>
+      {% else %}
+        <li>Nessun torneo</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
